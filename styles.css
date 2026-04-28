@@ -1,0 +1,476 @@
+/*
+
+CORRECTION
+
+============================================================
+   VARIABLES CSS
+   ============================================================
+   Une variable CSS permet de stocker une valeur (couleur, taille,
+   police...) dans un "contenant" avec un nom, pour la réutiliser
+   partout dans le fichier.
+
+   Imaginez un site avec la couleur #2d4a3e utilisée 50 fois.
+   Si le client demande de changer cette couleur, il faut modifier
+   les 50 lignes une par une (et risquer d'en oublier !).
+
+   Avec une variable, on change UNE SEULE LIGNE et tout le site
+   est mis à jour automatiquement.
+
+   1) On DÉCLARE la variable dans :root
+      (:root représente la racine du document, c'est-à-dire <html>.
+       Mettre les variables ici les rend accessibles partout.)
+
+      :root {
+        --color-primary: #2d4a3e;
+      }
+
+      !! ATTENTION !! : le nom DOIT commencer par deux tirets : --
+
+   2) On UTILISE la variable avec la fonction var()
+
+      .header {
+        background-color: var(--color-primary);
+      }
+
+
+
+      Vous pouvez utiliser une IA pour générer des palettes de couleurs.
+      Vous pouvez également utiliser des sites comme COOLORS pour en composer.
+   ============================================================ */
+
+:root {
+  --color-primary: #2d4a3e; /* Vert forêt — couleur dominante */
+  --color-primary-light: #87a878; /* Vert sauge — variante claire (hover) */
+  --color-accent: #c97b5e; /* Terracotta — couleur d'accent */
+  --color-bg: #f5f0e6; /* Crème — fond principal */
+  --color-bg-alt: #e8dcc4; /* Beige sable — fond alterné */
+  --color-text: #2c2c2c; /* Gris foncé — texte sur fond clair */
+  --color-text-light: #fff; /* Blanc — texte sur fond foncé */
+}
+
+/* ============================================================
+   RAPPEL SUR LE RESET CSS
+   ============================================================
+   Le sélecteur universel * cible TOUS les éléments de la page.
+   On l'utilise ici pour "remettre à zéro" les styles par défaut
+   du navigateur, afin de partir d'une base saine et identique
+   sur tous les navigateurs (Chrome, Firefox, Safari...).
+
+   - margin: 0       → supprime les marges externes par défaut
+   - padding: 0      → supprime les marges internes par défaut
+   - box-sizing: border-box → la largeur inclut padding + border
+                              (beaucoup plus intuitif !)
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Styles globaux du <body>
+   Ces styles sont HÉRITÉS par tous les éléments enfants
+   (couleur du texte, police...) sauf si on les redéfinit. */
+body {
+  font-family: "Roboto", sans-serif;
+  line-height: 1.5; /* hauteur de ligne confortable */
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ============================================================
+   BLOCK : header
+   ============================================================
+   Le header contient la navigation principale du site.
+   On lui donne juste la couleur de fond ; le reste du style
+   (espacement, alignement) est géré par .nav à l'intérieur.
+   ============================================================ */
+.header {
+  background-color: var(--color-primary);
+}
+
+/* ============================================================
+   BLOCK : nav
+   ============================================================
+   La navigation est centrée horizontalement grâce à text-align,
+   qui fonctionne ici car les <li> sont en display: inline-block.
+   ============================================================ */
+.nav {
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* On retire les puces des <li> (les petits points noirs par défaut) */
+.nav__list {
+  list-style: none;
+}
+
+/* display: inline-block permet d'aligner les <li> horizontalement
+   tout en gardant la possibilité d'avoir des marges (margin) */
+.nav__item {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+/* Style des liens de navigation
+   transition: color 0.3s ease → animation douce du changement
+   de couleur lors du hover (au lieu d'un changement brutal). 
+   
+   Un support de cours sur les animations vous sera fourni. 
+   Ce n'est pas le plus important dans l'immédiat, mais c'est primordial par la suite pour des petits détails comme celui-ci
+   */
+.nav__link {
+  display: inline-block;
+  color: var(--color-text-light);
+  font-size: 24px;
+  text-decoration: none; /* enlève le soulignement */
+  padding: 6px 10px;
+  transition: color 0.3s ease;
+}
+
+/* Pseudo-classe :hover → s'applique au survol de la souris */
+.nav__link:hover {
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* ============================================================
+   BLOCK : main
+   ============================================================
+   Le sélecteur d'enfant direct " > " cible UNIQUEMENT
+   les <section> qui sont enfants DIRECTS de .main
+   (pas les petits-enfants imbriqués plus profondément).
+
+   Cela ajoute un espace entre chaque grande section de la page.
+   ============================================================ */
+.main > section {
+  margin-bottom: 60px;
+}
+
+/* ============================================================
+   BLOCK : intro
+   ============================================================ */
+.intro {
+  padding: 40px 20px 0; /* haut | côtés | bas */
+}
+
+/* Liste de sélecteurs (séparés par virgules)
+   → applique le même style à plusieurs classes en même temps */
+.intro__title,
+.intro__subtitle,
+.intro__text {
+  text-align: center;
+}
+
+.intro__title {
+  color: var(--color-primary);
+}
+
+.intro__subtitle {
+  color: var(--color-accent);
+  font-style: italic;
+  font-weight: 300; /* light (plus fin que normal) */
+  margin-top: 8px;
+}
+
+/* margin: 20px auto 0
+   -> 20px en haut, auto sur les côtés (gauche et droite), 0 en bas.
+
+   "auto" sur les côtés = le navigateur partage l'espace restant
+   équitablement à gauche et à droite → effet de centrage.
+   !! ATTENTION !! Cela ne fonctionne QUE si l'élément a une largeur définie
+   (max-width ici). Sans largeur, auto n'a aucun effet.
+
+   Note : margin accepte 1, 2, 3 ou 4 valeurs, mais en pratique
+   on utilise surtout 2 (haut/bas | côtés) ou 4 (chaque côté).
+   3 valeurs reste rare.
+
+   max-width ne définit pas une taille fixe, il limite la largeur
+   maximale. L'élément peut être plus petit si l'écran est plus
+   étroit. Existe aussi en hauteur : max-height.
+*/
+
+.intro__text {
+  margin: 20px auto 0;
+  max-width: 700px;
+}
+
+/* Élément "highlight" : surligne un mot important dans le texte */
+.intro__highlight {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* ============================================================
+   BLOCK : video
+   ============================================================ */
+.video {
+  text-align: center;
+  background-color: var(--color-bg-alt);
+  padding: 40px 20px;
+}
+
+/* width: 100% + max-width: 700px
+   → la vidéo prend toute la largeur disponible MAIS ne dépasse
+     jamais 700px. C'est la base du responsive design ! */
+.video__player {
+  display: inline-block;
+  width: 100%;
+  max-width: 700px;
+  height: 300px;
+  border: 0;
+  border-radius: 20px;
+}
+
+/* ============================================================
+   BLOCK : contact-card
+   ============================================================
+   Deux centrages distincts :
+   → text-align: center  : centre le texte à l'intérieur de la carte
+   → margin: 0 auto      : centre la carte dans la page
+     div est display: block par défaut, donc text-align: center
+     n'aurait pas centré la carte elle-même.
+     !! ATTENTION !! ne fonctionne que si une largeur est définie (max-width ici)
+   ============================================================ */
+.contact-card {
+  text-align: center;
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  border-radius: 20px;
+  padding: 30px 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.contact-card__title {
+  margin-top: 20px;
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  text-transform: uppercase; /* tout en majuscules */
+  letter-spacing: 1px; /* espace entre les lettres */
+}
+
+/* Pseudo-classe :first-child
+   → cible le premier enfant de son parent.
+   Ici, on retire la marge du haut UNIQUEMENT pour le 1er titre,
+   pour qu'il ne soit pas décalé inutilement. */
+.contact-card__title:first-child {
+  margin-top: 0;
+}
+
+.contact-card__text {
+  color: var(--color-text-light);
+}
+
+/* Lien stylisé avec un soulignement personnalisé via border-bottom
+   (plus contrôlable que text-decoration: underline) */
+.contact-card__link {
+  color: var(--color-text-light);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-primary-light);
+}
+
+.contact-card__link:hover {
+  color: var(--color-primary-light);
+}
+
+/* ============================================================
+   BLOCK : schedule (tableau des horaires)
+   ============================================================ */
+.schedule {
+  background-color: var(--color-bg-alt);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.schedule__title {
+  color: var(--color-primary);
+  margin-bottom: 25px;
+}
+
+/* border-collapse: collapse
+   -> fusionne les bordures des cellules pour un rendu propre
+     (sinon chaque cellule a sa propre bordure, créant un double trait).
+
+   overflow: hidden
+
+   overflow contrôle ce qui se passe quand le contenu est plus grand que son conteneur.
+    overflow: visible (défaut) → le contenu dépasse, il reste visible
+    overflow: hidden → tout ce qui dépasse est coupé, on ne le voit plus
+    overflow: scroll → une scrollbar apparaît pour voir le reste
+    Dans notre cas, on exploite hidden non pas pour cacher un dépassement de texte, mais pour que les coins arrondis du tableau "coupent" proprement les coins des cellules qui dépassent.
+
+
+   box-shadow : ombre douce pour donner un effet de relief. */
+.schedule__table {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--color-bg);
+  border-radius: 12px;
+  border-collapse: collapse;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* En-tête du tableau (les <th>) */
+.schedule__head {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  padding: 14px;
+  font-weight: 500;
+}
+
+/* Cellules de données (les <td>)
+   border-top crée une fine ligne de séparation entre les lignes. */
+.schedule__cell {
+  background-color: var(--color-bg);
+  text-align: center;
+  padding: 14px;
+  border-top: 1px solid var(--color-bg-alt);
+}
+
+/* ============================================================
+   BLOCK : form (formulaire de contact)
+   ============================================================ */
+.form {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  border-radius: 20px;
+  padding: 40px 20px;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.form__title {
+  color: var(--color-accent);
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+/* display: block : le label prend toute la largeur (passe à la ligne).
+   margin-left/right: auto : centre le label dans le formulaire.
+   text-align: left : le texte du label reste aligné à gauche pour une meilleure lisibilité. */
+
+.form__label {
+  display: block;
+  font-weight: 500;
+  margin-top: 15px;
+  color: var(--color-text-light);
+  text-align: left;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* font: inherit
+   → IMPORTANT ! Par défaut, les <input> et <textarea> n'héritent
+     PAS de la police du body. Cette ligne force l'héritage pour
+     que tout le formulaire ait la même police que le reste du site. */
+.form__input {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 38px;
+  margin: 6px auto;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* MODIFIER BEM "--textarea"
+   → variation du bloc .form__input pour le cas spécifique
+     du <textarea> (plus haut, redimensionnable verticalement).
+   resize: vertical → l'utilisateur peut agrandir verticalement
+   mais pas horizontalement (préserve le design). */
+.form__input--textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+/* cursor: pointer -> la souris devient une "main" au survol,
+   indiquant clairement que c'est cliquable.
+   Il existe d'autres types de curseur, vous pouvez les chercher sur la documentation en ligne.
+   */
+.form__button {
+  display: inline-block;
+  width: 140px;
+  height: 40px;
+  margin-top: 25px;
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s ease;
+}
+
+.form__button:hover {
+  background-color: var(--color-primary-light);
+}
+
+/* ============================================================
+   BLOCK : gallery
+   ============================================================ */
+.gallery {
+  background-color: var(--color-bg-alt);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.gallery__title {
+  color: var(--color-primary);
+  margin-bottom: 25px;
+}
+
+/* transition: transform 0.4s ease
+   - "transform" : la propriété à animer
+   - "0.4s"      : durée de l'animation
+   - "ease"      : courbe de vitesse (démarre lentement, accélère, ralentit)
+   
+   Placée sur l'état NORMAL (et non sur :hover) → l'animation joue dans LES DEUX SENS :
+     - état normal -> :hover    : transition lue ici => zoom animé
+     - :hover -> état normal    : transition lue ici => dézoom animé
+   Si on la mettait sur :hover, le dézoom serait brutal (saut immédiat). */
+.gallery__image {
+  display: inline-block;
+  margin: 5px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
+}
+
+/* transform: scale(1.05) : agrandit l'image de 5% au survol.
+   Plus performant que modifier width/height :
+   - width/height : le navigateur recalcule toute la mise en page (lent)
+   - transform    : appliqué après la mise en page, via la carte graphique (fluide) */
+.gallery__image:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   BLOCK : footer
+   ============================================================ */
+.footer {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.footer__link {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  text-decoration: underline;
+}
